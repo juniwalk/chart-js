@@ -1,13 +1,10 @@
-<div n:class="info-box, p-3, mb-3, $color->for('bg')">
+<div class="info-box p-3 m-0 d-flex {$box->color->for(bg, $box->subtle)}">
 	<div class="info-box-content">
-		<span class="info-box-text text-uppercase">
-			{$title|translate|stripHtml}
-			<span n:if="$subtitle"> / <small>{$subtitle|translate|noescape}</small></span>
+		<span class="info-box-text text-uppercase fw-bold">
+			{$box->title|translate|stripHtml}
+			<span n:if="$box->subtitle"> / <small>{$box->subtitle|translate|noescape}</small></span>
 		</span>
-		<h3 class="info-box-number m-0">
-			{$count|noescape}
-			<small n:if="$unit"> {$unit|translate|noescape}</small>
-		</h3>
+		<h3 class="info-box-number m-0">{$content|noescape}</h3>
 	</div>
-	<span class="info-box-icon text-gray-dark" n:ifcontent>{$icon|icon:true,'watermark'}</span>
+	<span class="info-box-icon text-gray-dark" n:ifcontent>{$box->icon|icon:true,'text-body-tertiary opacity-25'}</span>
 </div>

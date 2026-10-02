@@ -15,35 +15,35 @@ use Nette\Bridges\ApplicationLatte\DefaultTemplate;
 
 class SmallBox extends Control
 {
-	private Box $type = Box::Small;
-	private ?string $subtitle = null;
-	private ?string $unit = null;
-	private ?string $icon = null;
-	private ?Color $color = null;
+	public Box $type = Box::Small;
+	public ?string $subtitle = null;
+	public ?string $icon = null;
+	public ?Color $color = null;
+	public bool $subtle = false;
+	public Closure|string|null $format = null;
 
 	public function __construct(
-		private string $title,
-		private Closure $callback,
+		public string $title,
+		public Closure $callback,
 	) {
 	}
 
 
 	public function render(): void
 	{
-		$result = ($this->callback)($this);
+		$template = $this->createTemplate(DefaultTemplate::class);
 
-		/** @var DefaultTemplate */
-		$template = $this->createTemplate();
+		$content = ($this->callback)($this, $template);
+		$content = match (true) {
+			is_string($this->format)	=> sprintf($this->format, $content),
+			is_callable($this->format)	=> ($this->format)($content),
+			default						=> (string) $content,
+		};
+
 		$template->setFile(__DIR__.'/templates/'.$this->type->value.'.latte');
-
 		$template->setParameters([
-			'title' => $this->title,
-			'subtitle' => $this->subtitle,
-			'count' => $result,
-			'unit' => $this->unit,
-			'icon' => $this->icon,
-			'color' => $this->color ?? Color::Secondary,
-
+			'box'		=> $this,
+			'content'	=> $content,
 		]);
 
 		$template->render();
@@ -71,13 +71,6 @@ class SmallBox extends Control
 	}
 
 
-	public function unit(?string $unit): static
-	{
-		$this->unit = $unit;
-		return $this;
-	}
-
-
 	public function icon(string $icon): static
 	{
 		$this->icon = $icon;
@@ -85,9 +78,17 @@ class SmallBox extends Control
 	}
 
 
-	public function color(Color $color): static
+	public function color(Color $color, bool $subtle = false): static
 	{
 		$this->color = $color;
+		$this->subtle = $subtle;
+		return $this;
+	}
+
+
+	public function format(Closure|string|null $format = null): static
+	{
+		$this->format = $format;
 		return $this;
 	}
 }

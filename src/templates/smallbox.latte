@@ -1,13 +1,8 @@
-<div n:class="small-box, p-3, mb-3, $color->for('bg')">
-	<div class="inner p-0">
-		<span class="text-uppercase">
-			{$title|translate|stripHtml}
-			<span n:if="$subtitle"> / <small>{$subtitle|translate|noescape}</small></span>
-		</span>
-		<h4 class="m-0 font-weight-bold fw-bold">
-			{$count|noescape}
-			<small n:if="$unit"> {$unit|translate|noescape}</small>
-		</h4>
+<div class="small-box m-0 flex-grow-1 {$box->color->for(bg, $box->subtle)}">
+	<div class="inner p-3 pb-1">
+		<span class="text-uppercase">{$box->title|translate|stripHtml}</span>
+		<h4 class="fw-bold m-0">{$content|noescape}</h4>
 	</div>
-	<div class="small-box-icon icon" n:ifcontent>{$icon|icon:true,'watermark'}</div>
+	<div class="small-box-icon" n:ifcontent>{$box->icon|icon:true,'text-body-tertiary opacity-25'}</div>
+	<div class="text-start text-body opacity-25 px-3 pb-3">{$box->subtitle|translate|noescape}</div>
 </div>
