@@ -12,6 +12,7 @@ use JuniWalk\ChartJS\Enums\Box;
 use JuniWalk\Utils\Enums\Color;
 use Nette\Application\UI\Control;
 use Nette\Bridges\ApplicationLatte\DefaultTemplate;
+use Nette\Bridges\ApplicationLatte\Template;
 
 class SmallBox extends Control
 {
@@ -32,13 +33,7 @@ class SmallBox extends Control
 	public function render(): void
 	{
 		$template = $this->createTemplate(DefaultTemplate::class);
-
-		$content = ($this->callback)($this, $template);
-		$content = match (true) {
-			is_string($this->format)	=> sprintf($this->format, $content),
-			is_callable($this->format)	=> ($this->format)($content),
-			default						=> (string) $content,
-		};
+		$content = $this->createContent($template);
 
 		$template->setFile(__DIR__.'/templates/'.$this->type->value.'.latte');
 		$template->setParameters([
@@ -90,5 +85,18 @@ class SmallBox extends Control
 	{
 		$this->format = $format;
 		return $this;
+	}
+
+
+	protected function createContent(Template $template): string
+	{
+		$content = ($this->callback)($this, $template);
+		$content = match (true) {
+			is_string($this->format)	=> sprintf($this->format, $content),
+			is_callable($this->format)	=> ($this->format)($content),
+			default						=> (string) $content,
+		};
+
+		return $content;
 	}
 }
