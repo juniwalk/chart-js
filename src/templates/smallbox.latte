@@ -1,6 +1,6 @@
 <div class="small-box m-0 flex-grow-1 {$box->color->for(bg, $box->subtle)}">
 	<div class="inner p-3 pb-1">
-		<span class="text-uppercase">{$box->title|translate|stripHtml}</span>
+		<span class="text-uppercase">{$box->title|translate|noescape}</span>
 		<h4 class="fw-bold m-0">{$content|noescape}</h4>
 	</div>
 	<div class="small-box-icon" n:ifcontent>{$box->icon|icon:true,'text-body-tertiary opacity-25'}</div>

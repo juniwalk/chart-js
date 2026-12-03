@@ -1,7 +1,7 @@
 <div class="info-box p-3 m-0 d-flex {$box->color->for(bg, $box->subtle)}">
 	<div class="info-box-content">
 		<span class="info-box-text text-uppercase fw-bold">
-			{$box->title|translate|stripHtml}
+			{$box->title|translate|noescape}
 			<span n:if="$box->subtitle"> / <small>{$box->subtitle|translate|noescape}</small></span>
 		</span>
 		<h3 class="info-box-number m-0">{$content|noescape}</h3>
